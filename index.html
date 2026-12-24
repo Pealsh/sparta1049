@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1049王国 戦士の記録</title>
+<meta name="description" content="Rise of Kingdoms 1049王国の戦績。今日・1週間・2週間のランキング、名簿、王国の記録。">
+<meta name="theme-color" content="#0c0f10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-wait>
+<section id="gate" hidden>
+  <img src="img/hero.jpg" width="2400" height="1500" alt="">
+  <div>
+    <p class="brand"><img src="icon.svg" width="28" height="28" alt="">1049</p>
+    <h1 id="gate-title"></h1>
+    <ul id="langs"></ul>
+  </div>
+</section>
+<nav id="menu" aria-label="1049">
+  <a class="brand" href="#home"><img src="icon.svg" width="28" height="28" alt=""><span data-t="kname"></span></a>
+  <ul id="tree"></ul>
+  <div class="foot"><button type="button" class="motion"></button><p id="updated"></p></div>
+</nav>
+<main>
+  <header class="top">
+    <div><h1 id="title" tabindex="-1"></h1><p id="date"></p></div>
+    <button type="button" id="lang" aria-expanded="false" aria-controls="langpop">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7h14.8M4.6 17h14.8"/></svg>
+    </button>
+    <ul id="langpop" hidden></ul>
+  </header>
+  <div id="subs" class="subs"></div>
+  <div id="view"></div>
+  <footer>
+    <details>
+      <summary data-t="how"></summary>
+      <ul>
+        <li data-t="h_src"></li>
+        <li data-t="h_who"></li>
+        <li><span data-t="kill"></span> <bdi dir="ltr">= T1×0.2 + T2×2 + T3×4 + T4×10 + T5×20</bdi></li>
+        <li data-t="h_active"></li>
+        <li data-t="h_hex"></li>
+      </ul>
+    </details>
+    <button type="button" class="motion"></button>
+    <p data-t="fan"></p>
+    <p><a data-t="photo" href="https://commons.wikimedia.org/wiki/File:Bronze_helmet_of_South_Italian-Corinthian_type_MET_DP105648.jpg"></a></p>
+  </footer>
+</main>
+<dialog id="person" aria-labelledby="person-name"></dialog>
+</body>
+</html>
