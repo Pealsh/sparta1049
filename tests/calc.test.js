@@ -172,3 +172,48 @@ test('3人に満たないときは、いる人だけ', () => {
   assert.deepStrictEqual(A.podium([{ id: '1', label: 'a', value: 5 }]), { best: [{ id: '1', label: 'a', value: 5, rank: 1 }], rest: [] });
   assert.deepStrictEqual(A.podium([]), { best: [], rest: [] });
 });
+
+const act = (from, to, o) => six({ id: '1', from, to, ...o });
+const snap = (date, ...p) => p.map((x, i) => ({ id: String(i + 1), power: String(x), as_of: date }));
+
+test('前日比と週間比。撃破・戦死・採集は増えた数、戦力は名簿の合計の差', () => {
+  const c = A.changes('2026-12-23', {
+    day: [act('2026-12-23', '2026-12-23', { kill: '5', dead: '2', collect: '7' })],
+    week: [act('2026-12-17', '2026-12-23', { kill: '50', dead: '20', collect: '70' })],
+    snap: snap('2026-12-23', 100, 200),
+    old: { '2026-12-22': snap('2026-12-22', 100, 190), '2026-12-16': snap('2026-12-16', 100, 250) },
+  });
+  assert.deepStrictEqual(c.kill, { d1: 5, d7: 50 });
+  assert.deepStrictEqual(c.dead, { d1: 2, d7: 20 });
+  assert.deepStrictEqual(c.collect, { d1: 7, d7: 70 });
+  assert.deepStrictEqual(c.power, { d1: 10, d7: -50 });
+});
+
+test('ちょうど7日前が無ければ、8日前か6日前を使い、その日付を返す', () => {
+  const c = A.changes('2026-12-23', { day: [], week: [], snap: snap('2026-12-23', 300), old: { '2026-12-15': snap('2026-12-15', 310) } });
+  assert.deepStrictEqual(c.power, { d1: null, d7: -10, since: '2026-12-15' });
+});
+
+test('古い日の表や、無い日の分は計算しない', () => {
+  const c = A.changes('2026-12-24', { day: [act('2026-12-23', '2026-12-23', { kill: '5' })], week: [act('2026-12-17', '2026-12-23', { kill: '50' })], snap: snap('2026-12-23', 300), old: {} });
+  assert.deepStrictEqual(c.kill, { d1: null, d7: null });
+  assert.deepStrictEqual(c.power, { d1: null, d7: null });
+});
+
+test('日付の足し引きは月や年をまたげる', () => {
+  assert.strictEqual(A.addDays('2027-01-03', -7), '2026-12-27');
+});
+
+test('戦力の比べ方は、両方の日にいる人だけ。出入りした人は混ぜない', () => {
+  const p = (id, power, d) => ({ id, power: String(power), as_of: d });
+  const c = A.changes('2026-12-23', { day: [], week: [],
+    snap: [p('1', 110, '2026-12-23'), p('new', 900, '2026-12-23')],
+    old: { '2026-12-22': [p('1', 100, '2026-12-22'), p('gone', 500, '2026-12-22')] } });
+  assert.strictEqual(c.power.d1, 10);
+});
+
+test('実際の名簿（12/15 と 12/23）で、同じ人どうしの差になる', () => {
+  const fs = require('node:fs'); const read = (d) => A.members(A.parseCSV(fs.readFileSync(`${__dirname}/../data/history/${d}.csv`, 'utf8')));
+  const c = A.changes('2026-12-23', { day: [], week: [], snap: read('2026-12-23'), old: { '2026-12-15': read('2026-12-15') } });
+  assert.strictEqual(Math.round(c.power.d7 / 1e5), 193);
+});

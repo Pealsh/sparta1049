@@ -96,6 +96,24 @@
   // 1日分の表だけを通す（週の表が間違って置かれても「今日」と出さない）
   const dayRows = (rows) => members(rows).filter((r) => r.from && r.from === r.to);
 
+  // ---------- 前日比・週間比 ----------
+  const addDays = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+  // 王国全体の公式の数字は「56億」のように丸めてあり、引き算できない。名簿の人の数字から出す。
+  // 出入りした人を混ぜると大きくずれるので、戦力は両方の日にいる人だけで比べる。
+  // old は { 日付: その日の名簿 }。7日前が無ければ8日前か6日前で比べ、since に日付を入れる
+  function changes(date, { day, week, snap, old }) {
+    const one = day.length && day[0].to === date ? sum(day) : null;
+    const seven = week.length && week[0].to === date && week[0].from === addDays(date, -6) ? sum(week) : null;
+    const now = snap.length && snap[0].as_of === date;
+    const same = (rows) => { const was = new Map(rows.map((r) => [r.id, N(r.power)])); return snap.reduce((s, r) => (was.has(r.id) ? s + N(r.power) - was.get(r.id) : s), 0); };
+    const at = (n) => { const d = addDays(date, n); return now && old[d] && old[d].length ? { d, diff: same(old[d]) } : null; };
+    const w = at(-7) || at(-8) || at(-6); const y = at(-1);
+    const power = { d1: y && y.diff, d7: w && w.diff };
+    if (w && w.d !== addDays(date, -7)) power.since = w.d;
+    const grown = (k) => ({ d1: one && one[k], d7: seven && seven[k] });
+    return { power, kill: grown('kill'), dead: grown('dead'), collect: grown('collect') };
+  }
+
   // ---------- 六角グラフ ----------
   const AXES = [['power', 'power'], ['kill', 's_kill'], ['elite', 's_elite'], ['dead', 'dead'], ['collect', 's_collect'], ['help', 's_help']] /* 項目, 文の名前 */;
   const axisValue = (r, k) => (k === 'elite' ? N(r.t4) + N(r.t5) : N(r[k]));
@@ -130,7 +148,7 @@
     return { page, sub: keys.includes(s) ? s : first, metric: METRICS.includes(m) ? m : 'kill' };
   }
 
-  const api = { N, parseCSV, members, jp, md, sum, top, podium, filterSort, rally, killOk, signed, freshness, dayRows, AXES, axisValue, scores, hexPoint, gradeScore, rankOf, TREE, METRICS, route };
+  const api = { N, parseCSV, members, jp, md, sum, top, podium, filterSort, rally, killOk, signed, freshness, dayRows, addDays, changes, AXES, axisValue, scores, hexPoint, gradeScore, rankOf, TREE, METRICS, route };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Calc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

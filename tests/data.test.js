@@ -30,3 +30,13 @@ test('members_snapshot.csv と kingdom_1049.csv', () => {
   const k = read('kingdom_1049.csv').map((r) => r.key);
   ['power', 'kill', 'dead', 'collect', 't5', 't4', 't3', 't2', 't1', 'latest_kvk_kill'].forEach((x) => assert.ok(k.includes(x), x));
 });
+
+test('history/ の名簿は、ファイル名と中の日付が同じ', () => {
+  const files = fs.readdirSync(path.join(dir, 'history')).filter((f) => f.endsWith('.csv'));
+  assert.ok(files.length > 0);
+  for (const f of files) {
+    const rows = A.members(read(`history/${f}`));
+    assert.ok(rows.length >= 50, `${f} の人数が少なすぎる`);
+    assert.ok(rows.every((r) => `${r.as_of}.csv` === f && /^\d+$/.test(r.power)), `${f} の日付か戦力がおかしい`);
+  }
+});

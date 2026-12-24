@@ -168,7 +168,9 @@ td .cover:focus-visible{outline:2px solid var(--fg)}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ledger>div{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
 .ledger>div:first-child{border:0}
-.ledger .n{font-size:24px}.ledger span.note{grid-column:1/-1;text-align:end}
+.ledger .n{font-size:24px}.ledger .cmp{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+.ledger .cmp b{color:var(--fg)}
+.ledger+.note{margin-top:8px}
 
 /* 1人の詳しい記録 */
 dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--up);color:var(--fg);overflow-y:auto}

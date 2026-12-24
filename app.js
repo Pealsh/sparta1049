@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const C = window.Calc;
-  const { N, parseCSV, members, sum, top, podium, filterSort, rally, freshness, dayRows, AXES, axisValue, scores, hexPoint, gradeScore, rankOf, TREE, METRICS, route } = C;
+  const { N, parseCSV, members, sum, top, podium, filterSort, rally, freshness, dayRows, addDays, changes, AXES, axisValue, scores, hexPoint, gradeScore, rankOf, TREE, METRICS, route } = C;
   const { LANGS, make, guess } = window.I18n;
   let L = make('ja'); // 今の言葉。setLang() で替わる
   const t = (k, v) => L.t(k, v);
@@ -248,11 +248,13 @@
       return panel(t('grade'), radar(g.map(name), g.map((r) => r.grade), g.map((r) => gradeScore(r.grade)), `${t('grade')}: ${g.map((r) => `${name(r)} ${r.grade}`).join(', ')}`, [20, 40, 60, 80, 100]), h('p', { class: 'note', style: 'text-align:center' }, t('outer')));
     }
     if (!D.king.length) return failed();
+    const diff = changes(D.king[0].as_of, D);
+    const cmp = (k, v, since) => h('span', {}, t(k), since ? h('bdi', {}, ` (${L.md(since)})`) : '', ' ', v === null ? '—' : h('b', { title: full(v) }, L.signed(v)));
     return h('div', { class: 'grid two' },
       panel(t('king'), h('dl', { class: 'ledger' }, [['power', 'allpower'], ['kill', 'kill'], ['dead', 'dead'], ['collect', 'collect'], ['latest_kvk_kill', 'kvk']].filter(([k]) => get(k)).map(([k, l]) => {
-        const r = get(k); const c = L.signed(r.change);
-        return h('div', {}, h('dt', {}, t(l)), h('dd', {}, num(L.short(r.value), r.value)), c ? h('span', { class: 'note' }, t('diff', { n: c })) : '');
-      }))),
+        const r = get(k); const c = diff[k];
+        return h('div', {}, h('dt', {}, t(l)), h('dd', {}, num(L.short(r.value), r.value)), c ? h('dd', { class: 'cmp' }, cmp('d1', c.d1), cmp('d7', c.d7, c.since)) : '');
+      })), note(t('h_diff'))),
       panel(t('tiers'), bars(['t5', 't4', 't3', 't2', 't1'].map(get).filter(Boolean).map((r) => ({ label: r.key.toUpperCase(), value: N(r.value) })), { plain: true })));
   }
 
@@ -347,6 +349,10 @@
       ['members_day', 'members_week', 'members_period', 'members_snapshot', 'kingdom_1049', 'kingdom_grades_1049', 'rally'].map(load));
     D = { day: dayRows(day), week: members(wk), period: members(period), snap: members(snap), king, grades, rally: ral };
     hasDay = D.day.length > 0;
+    // 前日比・週間比に使う、前の日の名簿。無い日は空のまま
+    const latest = (D.snap[0] || {}).as_of; D.old = {};
+    const past = async (n) => { const d = addDays(latest, n); D.old[d] = members(await load(`history/${d}`)); return D.old[d].length; };
+    if (latest) await Promise.all([past(-1), past(-7).then((ok) => ok || past(-8)).then((ok) => ok || past(-6))]);
     addEventListener('hashchange', () => show(true));
     show(false);
   }
