@@ -4,7 +4,7 @@
   --font:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 /* 端まで来ても画面全体を動かさない。中でスクロールする所は、その中だけで止める */
 html,body{overscroll-behavior:none}
 #menu,.subs,dialog{overscroll-behavior:contain}
@@ -150,16 +150,22 @@ input{width:300px}input::placeholder{color:var(--sub)}
 select{appearance:none;padding-inline-end:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aab4b6' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 [dir=rtl] select{background-position:left 12px center}
 .sorter{display:none}
-table{width:100%;border-collapse:collapse}
+/* 列の幅は固定。並べ替えても検索しても動かない */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th:first-child{width:44px}th[data-k="name"]{width:19%}th[data-k="kill"]{width:14%}th[data-k="help"]{width:9%}
 th,td{height:46px;padding:0 10px;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 td{border-top:1px solid var(--line)}
 th{padding:0;font-weight:400;font-size:14px;color:var(--sub)}
 th button{width:100%;height:44px;padding:0 10px;border:0;background:none;text-align:end;line-height:1.3;white-space:normal;cursor:pointer}
 th button:hover{color:var(--fg)}
-th[aria-sort] button{color:var(--fg);font-weight:700}
-th[aria-sort="descending"] button::after{content:"↓"}th[aria-sort="ascending"] button::after{content:"↑"}
+th[aria-sort] button{color:var(--fg)}
+/* 矢印は文字の外側に重ねるので、見出しの位置は変わらない */
+th span{position:relative}
+th[aria-sort] span::before{content:"↓";position:absolute;inset-inline-end:calc(100% + 2px);top:50%;translate:0 -50%;line-height:1}
+th[aria-sort="ascending"] span::before{content:"↑"}
+th.l[aria-sort] span::before{inset-inline:calc(100% + 2px) auto}
 .l,th.l button{text-align:start}
-td.l{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+td.l{overflow:hidden;text-overflow:ellipsis}
 td small{font-size:12px;color:var(--sub);margin-inline-start:1px}
 td.zero{color:#7f8b8d}td.rk{width:44px;text-align:start}
 tbody tr{position:relative;cursor:pointer}tbody tr:hover{background:var(--up2)}
@@ -217,7 +223,7 @@ footer li{margin:0 0 6px;margin-inline-start:1.2em;list-style:disc}footer p{marg
 @media (max-width:1200px){
   .first{min-height:0}.first .radar{display:none}
   .kpis{gap:12px}.kpi{padding:12px}.kpi .n{font-size:22px}.kpi span{font-size:13px}.kpi .n small{font-size:13px}
-  th,td{padding:0 6px}th{padding:0}th button{padding:0 6px;font-size:13px}td{font-size:15px}td.l{max-width:170px}td.rk{width:32px}
+  th,td{padding:0 6px}th{padding:0}th button{padding:0 6px;font-size:13px;overflow-wrap:anywhere;hyphens:auto}td{font-size:15px}th:first-child{width:32px}
   .rank{grid-template-columns:minmax(0,1fr)}.rank>.panel,.rank>.side{grid-column:auto}
   .side{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -258,7 +264,7 @@ footer li{margin:0 0 6px;margin-inline-start:1.2em;list-style:disc}footer p{marg
   .bars.plain li{grid-template-columns:minmax(0,1fr) auto}.bars.plain .fill{grid-column:1/-1}.bars.plain .n{grid-column:2}
   /* 名簿は、名前と「並べ替えに使う数字」だけ。残りは名前を押すと出る */
   input{width:100%}.sorter{display:block;width:100%}
-  thead{display:none}
+  table{table-layout:auto}thead{display:none}
   td:not(.keep){display:none}td.l{max-width:0;width:100%}td{height:52px;padding:0 6px}
   [data-motion="full"] dialog:not([open]){transform:translateY(100%)}@starting-style{[data-motion="full"] dialog[open]{transform:translateY(100%)}}
   dialog{width:100vw;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92dvh}

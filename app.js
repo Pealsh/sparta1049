@@ -219,13 +219,13 @@
     const q = h('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search'), value: st.q });
     const sel = h('select', { class: 'sorter', 'aria-label': t('rank') }, COLS.slice(1).map((k) => h('option', { value: k }, `${colName(k)} ↓`)));
     const count = h('p', { class: 'note', 'aria-live': 'polite' }); const body = h('div');
-    const sort = (k) => { st.dir = st.key === k ? -st.dir : (k === 'name' ? 1 : -1); st.key = k; draw(); body.querySelector(`[data-k="${k}"] button`).focus(); };
+    const sort = (k) => { st.dir = st.key === k ? -st.dir : (k === 'name' ? 1 : -1); st.key = k; draw(); body.querySelector(`[data-k="${k}"] button`).focus({ preventScroll: true }); };
     function draw() {
       const list = filterSort(rows, st); const shown = st.key === 'name' ? 'power' : st.key;
       sel.value = shown; count.textContent = `${full(list.length)} / ${t('people', { n: full(rows.length) })}`;
       if (!list.length) { body.replaceChildren(note(t('nohit'))); return; }
       body.replaceChildren(h('table', {},
-        h('thead', {}, h('tr', {}, h('th', { class: 'l' }), COLS.map((k) => h('th', { 'data-k': k, class: k === 'name' ? 'l' : null, 'aria-sort': k === st.key ? (st.dir < 0 ? 'descending' : 'ascending') : null }, btn({}, () => sort(k), colName(k)))))),
+        h('thead', {}, h('tr', {}, h('th', { class: 'l' }), COLS.map((k) => h('th', { 'data-k': k, class: k === 'name' ? 'l' : null, 'aria-sort': k === st.key ? (st.dir < 0 ? 'descending' : 'ascending') : null }, btn({}, () => sort(k), h('span', {}, colName(k))))))),
         h('tbody', {}, list.slice(0, open ? undefined : FIRST).map((r, i) => {
           const tr = h('tr', {}, h('td', { class: 'keep rk' }, String(i + 1)), COLS.map((k) => (k === 'name'
             ? h('td', { class: 'keep l' }, h('button', { type: 'button', class: 'cover' }, h('bdi', {}, r.name)))
