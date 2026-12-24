@@ -156,7 +156,7 @@ th:first-child{width:44px}th[data-k="name"]{width:19%}th[data-k="kill"]{width:14
 th,td{height:46px;padding:0 10px;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 td{border-top:1px solid var(--line)}
 th{padding:0;font-weight:400;font-size:14px;color:var(--sub)}
-th button{width:100%;height:44px;padding:0 10px;border:0;background:none;text-align:end;line-height:1.3;white-space:normal;cursor:pointer}
+th button{width:100%;height:44px;padding:0 10px;border:0;background:none;text-align:end;line-height:1.3;white-space:normal;overflow-wrap:anywhere;hyphens:auto;cursor:pointer}
 th button:hover{color:var(--fg)}
 th[aria-sort] button{color:var(--fg)}
 /* 矢印は文字の外側に重ねるので、見出しの位置は変わらない */
@@ -223,7 +223,7 @@ footer li{margin:0 0 6px;margin-inline-start:1.2em;list-style:disc}footer p{marg
 @media (max-width:1200px){
   .first{min-height:0}.first .radar{display:none}
   .kpis{gap:12px}.kpi{padding:12px}.kpi .n{font-size:22px}.kpi span{font-size:13px}.kpi .n small{font-size:13px}
-  th,td{padding:0 6px}th{padding:0}th button{padding:0 6px;font-size:13px;overflow-wrap:anywhere;hyphens:auto}td{font-size:15px}th:first-child{width:32px}
+  th,td{padding:0 6px}th{padding:0}th button{padding:0 6px;font-size:13px}td{font-size:15px}th:first-child{width:32px}:lang(ar) td{font-size:13px;padding:0 4px}:lang(ar) td small{font-size:11px}
   .rank{grid-template-columns:minmax(0,1fr)}.rank>.panel,.rank>.side{grid-column:auto}
   .side{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
