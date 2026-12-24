@@ -1,6 +1,8 @@
 :root{
   color-scheme:dark;
-  --bg:#0c0f10;--up:#15191b;--up2:#20272a;--on:#37444a;--line:#2b3336;--fg:#eef1f1;--sub:#aab4b6;--red:#e8482c;--bar:#8a9799;
+  /* 黒に近い紺に、光る水色を1色だけ */
+  --bg:#090c14;--up:#0f1624;--up2:#142236;--on:#0d4d68;--line:#1e3146;--edge:#35566f;--fg:#ecf7fb;--sub:#9fb6c6;--hot:#05e8f7;--bar:#3d84a3;
+  --glow:0 0 14px rgba(5,232,247,.55);
   --font:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -36,8 +38,8 @@ h1:focus,h2:focus{outline:0}
 /* 親から子へ枝分かれする線 */
 #tree ul{margin:0 0 8px;margin-inline-start:20px}
 #tree ul li{position:relative;padding-inline-start:18px}
-#tree ul li::before{content:"";position:absolute;inset-inline-start:0;top:0;width:12px;height:50%;border:0 solid #566366;border-bottom-width:1px;border-inline-start-width:1px;border-end-start-radius:6px}
-#tree ul li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;border-inline-start:1px solid #566366}
+#tree ul li::before{content:"";position:absolute;inset-inline-start:0;top:0;width:12px;height:50%;border:0 solid var(--edge);border-bottom-width:1px;border-inline-start-width:1px;border-end-start-radius:6px}
+#tree ul li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;border-inline-start:1px solid var(--edge)}
 #tree ul a{min-height:36px;color:var(--sub);font-size:15px}
 #tree [aria-current="page"]{color:var(--fg);font-weight:700}
 #tree [aria-current="page"]:hover{background:none}
@@ -53,7 +55,7 @@ main{padding:28px clamp(20px,3vw,44px) 48px;max-width:1360px;width:100%}
 /* 右上の地球儀と、スクロールでえらぶ言葉の一覧 */
 #lang{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:var(--up);cursor:pointer}
 #lang:hover,#lang[aria-expanded="true"]{background:var(--on)}
-#langpop{position:absolute;top:52px;inset-inline-end:0;width:220px;max-height:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid #475255;border-radius:8px;background:var(--up2);scrollbar-color:#6b797c transparent;scrollbar-width:thin}
+#langpop{position:absolute;top:52px;inset-inline-end:0;width:220px;max-height:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--edge);border-radius:8px;background:var(--up2);scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
 #langpop button{width:100%;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:none;text-align:start;cursor:pointer}
 #langpop button:hover{background:var(--line)}#langpop [aria-current]{background:var(--on);font-weight:700}
 h1{font-size:26px;line-height:1.4}
@@ -70,13 +72,13 @@ h2{font-size:17px;line-height:1.5}
 /* 概要 */
 .banner{position:relative;overflow:hidden;border-radius:8px;min-height:260px;display:flex;align-items:flex-end;padding:24px;isolation:isolate}
 .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(12,15,16,.9),rgba(12,15,16,.45) 45%,rgba(12,15,16,0) 70%)}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(9,12,20,.9),rgba(9,12,20,.45) 45%,rgba(9,12,20,0) 70%)}
 .banner b{display:block;font-size:44px;line-height:1.2}
 .banner p{display:flex;flex-wrap:wrap;gap:0 16px}
 [dir=rtl] .banner img{transform:scaleX(-1)}[dir=rtl] .banner::after{transform:scaleX(-1)}
 .banner .btn{margin-top:16px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--hot);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#7df4fc}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .kpi{display:flex;flex-direction:column;justify-content:space-between;width:100%;padding:14px 16px;border:0;border-radius:8px;background:var(--up);text-align:start}
 .kpi span{display:block;color:var(--sub);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -87,7 +89,7 @@ a.kpi{text-decoration:none}button.kpi{cursor:pointer}a.kpi:hover,button.kpi:hove
 .hero-card{position:relative;display:flex;flex-direction:column}
 .hero-card:hover,.swap:hover{background:var(--up2)}
 .hero-card .who{font-size:20px;font-weight:700;line-height:1.5}
-.hero-card .n{font-size:28px;line-height:1.4;color:var(--red)}
+.hero-card .n{font-size:28px;line-height:1.4;color:var(--hot)}
 .hero-card .radar{margin-top:12px}
 /* カードや行の全体を押せるようにする */
 .cover{padding:0;border:0;background:none;cursor:pointer;text-align:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -107,8 +109,8 @@ a.kpi{text-decoration:none}button.kpi{cursor:pointer}a.kpi:hover,button.kpi:hove
 /* 右に数字の場所を残し、棒は必ず値に比例した長さにする */
 .fill{flex:none;width:calc((100% - 92px)*var(--p));min-width:2px;height:16px;border-start-end-radius:3px;border-end-end-radius:3px;background:var(--bar);transform-origin:0 50%}
 [dir=rtl] .fill{transform-origin:100% 50%}
-.bars li:first-child .fill{background:var(--red)}
-.bars:is(.plain,.rest) li:first-child .fill{background:var(--bar)}
+.bars li:first-child .fill{background:var(--hot);box-shadow:var(--glow)}
+.bars:is(.plain,.rest) li:first-child .fill{background:var(--bar);box-shadow:none}
 .bars.plain li{grid-template-columns:32px 1fr}.bars.plain .rk{display:none}
 .swap{position:relative}
 .swap h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -128,26 +130,26 @@ a.kpi{text-decoration:none}button.kpi{cursor:pointer}a.kpi:hover,button.kpi:hove
 .first>div{flex:1}
 .first .note{font-size:20px;font-weight:700;color:var(--fg)}
 .first .who{font-size:30px}
-.first .n{font-size:64px;line-height:1.2;color:var(--red)}.first .n small{font-size:.45em}
+.first .n{font-size:64px;line-height:1.2;color:var(--hot)}.first .n small{font-size:.45em}
 .first .radar{flex:none;width:46%;max-width:340px;margin:0}
-.first .radar .ring,.first .radar .spoke{stroke:#3a4549}.first .radar .out{stroke:#667275}
+.first .radar .ring,.first .radar .spoke{stroke:#27405a}.first .radar .out{stroke:var(--edge)}
 .first:only-child{grid-column:1/-1}
 
 /* 六角グラフ */
 .radar{direction:ltr;display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .radar .ring,.radar .spoke{fill:none;stroke:var(--line)}
-.radar .out{stroke:#667275;stroke-width:1.5}
-.radar .shape{fill:var(--red);fill-opacity:.32;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
-.radar circle{fill:var(--red);stroke:var(--up);stroke-width:2}
+.radar .out{stroke:var(--edge);stroke-width:1.5}
+.radar .shape{fill:var(--hot);fill-opacity:.18;stroke:var(--hot);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(5,232,247,.6))}
+.radar circle{fill:var(--hot);stroke:var(--up);stroke-width:2}
 .radar text{fill:var(--sub);font:400 15px var(--font)}
 .radar .val{fill:var(--fg);font-weight:700}
 
 /* 名簿 */
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
-input,select{height:48px;padding:0 14px;border:1px solid #475255;border-radius:6px;background:var(--bg);font-size:16px}
+input,select{height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);font-size:16px}
 input{width:300px}input::placeholder{color:var(--sub)}
 /* 矢印は自前で描いて、文字と同じだけ内側に置く */
-select{appearance:none;padding-inline-end:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aab4b6' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
+select{appearance:none;padding-inline-end:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fb6c6' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 [dir=rtl] select{background-position:left 12px center}
 .sorter{display:none}
 /* 列の幅は固定。並べ替えても検索しても動かない */
@@ -167,11 +169,11 @@ th.l[aria-sort] span::before{inset-inline:calc(100% + 2px) auto}
 .l,th.l button{text-align:start}
 td.l{overflow:hidden;text-overflow:ellipsis}
 td small{font-size:12px;color:var(--sub);margin-inline-start:1px}
-td.zero{color:#7f8b8d}td.rk{width:44px;text-align:start}
+td.zero{color:#6d8598}td.rk{width:44px;text-align:start}
 tbody tr{position:relative;cursor:pointer}tbody tr:hover{background:var(--up2)}
 td .cover::after{content:none}
 td .cover:focus-visible{outline:2px solid var(--fg)}
-.more{width:100%;min-height:52px;margin-top:12px;border:1px solid #475255;border-radius:6px;background:none;font-weight:700;cursor:pointer}
+.more{width:100%;min-height:52px;margin-top:12px;border:1px solid var(--edge);border-radius:6px;background:none;font-weight:700;cursor:pointer}
 .more:hover{background:var(--up2)}
 
 /* 王国 */
@@ -194,7 +196,7 @@ a,button,.panel,tr,.bars li{transition:background-color .16s ease-out}
   @starting-style{dialog[open],dialog[open]::backdrop{opacity:0}[data-motion="full"] dialog[open]{transform:translateY(24px)}}
 dialog .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}
 dialog h2{font-size:22px;overflow-wrap:anywhere}
-dialog .close{flex:none;min-width:72px;min-height:44px;border:1px solid #475255;border-radius:6px;background:none;cursor:pointer}
+dialog .close{flex:none;min-width:72px;min-height:44px;border:1px solid var(--edge);border-radius:6px;background:none;cursor:pointer}
 dialog .close:hover{background:var(--up2)}
 .facts li{display:grid;grid-template-columns:1fr auto minmax(72px,auto);gap:12px;align-items:center;min-height:42px;border-top:1px solid var(--line)}
 .facts li>:last-child{text-align:end;color:var(--sub)}
@@ -249,7 +251,7 @@ footer li{margin:0 0 6px;margin-inline-start:1.2em;list-style:disc}footer p{marg
   .panel{padding:16px}
   .banner{min-height:300px;padding:16px}.banner b{font-size:36px}
   .banner img{object-position:64% 0}
-  .banner::after{background:linear-gradient(to top,rgba(12,15,16,.95),rgba(12,15,16,.5) 45%,rgba(12,15,16,0) 80%)}
+  .banner::after{background:linear-gradient(to top,rgba(9,12,20,.96),rgba(9,12,20,.78) 50%,rgba(9,12,20,0) 88%)}
   .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:10px 12px}.kpi .n{font-size:22px}
   .kpis>:last-child:nth-child(odd){grid-column:1/-1}
   #langs{grid-template-columns:1fr 1fr}#langs button{min-height:48px;padding:0 12px}
