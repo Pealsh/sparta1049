@@ -1,8 +1,10 @@
 :root{
   color-scheme:dark;
-  /* 黒に近い紺に、光る水色を1色だけ */
-  --bg:#090c14;--up:#0f1624;--up2:#142236;--on:#0d4d68;--line:#1e3146;--edge:#35566f;--fg:#ecf7fb;--sub:#9fb6c6;--hot:#05e8f7;--bar:#3d84a3;
-  --glow:0 0 14px rgba(5,232,247,.55);
+  /* 黒に近い紺。目立たせる色も枠も、光る水色 */
+  --bg:#090c14;--up:#0f1624;--up2:#142236;--on:#0d4d68;--line:#1e3146;--edge:#35566f;--fg:#ecf7fb;--sub:#9fb6c6;--hot:#05e8f7;--bar:#3d84a3;--btn:#05e8f7;
+  --glow:0 0 14px rgba(5,232,247,.55);--halo:rgba(5,232,247,.6);
+  /* 箱の枠。選んでいる箱は強く光る */
+  --neon:#05e8f7;--frame:inset 0 0 0 1px rgba(5,232,247,.5),0 0 12px rgba(5,232,247,.12);--frame-on:inset 0 0 0 1.5px #05e8f7,0 0 16px rgba(5,232,247,.4);
   --font:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -27,6 +29,13 @@ h1:focus,h2:focus{outline:0}
 #tree a,.subs a,.kpi{position:relative}
 #tree [aria-current="page"]::before,.subs [aria-current="page"]::before,.kpi[aria-pressed="true"]::before,#tree>li>a.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--on);transform-origin:0 0}
 .kpi[aria-pressed="true"]{isolation:isolate;z-index:1}
+
+/* 箱の枠（全部同じネオンの線） */
+.panel,.kpi,.pod,dialog,#langpop,#langs button,#lang,.subs a,input,select,.more{box-shadow:var(--frame)}
+.kpi[aria-pressed="true"]::before,.subs [aria-current="page"]::before,#langs .near,#lang[aria-expanded="true"]{box-shadow:var(--frame-on)}
+#tree [aria-current="page"]::before,#langpop [aria-current]{box-shadow:inset 0 0 0 1px var(--neon)}
+a.kpi:hover,button.kpi:hover,.pod:hover,.swap:hover,.hero-card:hover,#langs button:hover,.more:hover,input:focus,select:focus{box-shadow:var(--frame-on)}
+.banner{border:1px solid rgba(5,232,247,.5);box-shadow:0 0 12px rgba(5,232,247,.12)}
 
 /* 左の階層メニュー */
 #menu{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 12px;background:var(--up);display:flex;flex-direction:column}
@@ -55,7 +64,7 @@ main{padding:28px clamp(20px,3vw,44px) 48px;max-width:1360px;width:100%}
 /* 右上の地球儀と、スクロールでえらぶ言葉の一覧 */
 #lang{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:var(--up);cursor:pointer}
 #lang:hover,#lang[aria-expanded="true"]{background:var(--on)}
-#langpop{position:absolute;top:52px;inset-inline-end:0;width:220px;max-height:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--edge);border-radius:8px;background:var(--up2);scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
+#langpop{position:absolute;top:52px;inset-inline-end:0;width:220px;max-height:min(320px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:8px;background:var(--up2);scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
 #langpop button{width:100%;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:none;text-align:start;cursor:pointer}
 #langpop button:hover{background:var(--line)}#langpop [aria-current]{background:var(--on);font-weight:700}
 h1{font-size:26px;line-height:1.4}
@@ -77,8 +86,8 @@ h2{font-size:17px;line-height:1.5}
 .banner p{display:flex;flex-wrap:wrap;gap:0 16px}
 [dir=rtl] .banner img{transform:scaleX(-1)}[dir=rtl] .banner::after{transform:scaleX(-1)}
 .banner .btn{margin-top:16px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--hot);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:#7df4fc}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--btn);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .kpi{display:flex;flex-direction:column;justify-content:space-between;width:100%;padding:14px 16px;border:0;border-radius:8px;background:var(--up);text-align:start}
 .kpi span{display:block;color:var(--sub);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -139,14 +148,14 @@ a.kpi{text-decoration:none}button.kpi{cursor:pointer}a.kpi:hover,button.kpi:hove
 .radar{direction:ltr;display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .radar .ring,.radar .spoke{fill:none;stroke:var(--line)}
 .radar .out{stroke:var(--edge);stroke-width:1.5}
-.radar .shape{fill:var(--hot);fill-opacity:.18;stroke:var(--hot);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(5,232,247,.6))}
+.radar .shape{fill:var(--hot);fill-opacity:.18;stroke:var(--hot);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--halo))}
 .radar circle{fill:var(--hot);stroke:var(--up);stroke-width:2}
 .radar text{fill:var(--sub);font:400 15px var(--font)}
 .radar .val{fill:var(--fg);font-weight:700}
 
 /* 名簿 */
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
-input,select{height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);font-size:16px}
+input,select{height:48px;padding:0 14px;border:0;border-radius:6px;background:var(--bg);font-size:16px}
 input{width:300px}input::placeholder{color:var(--sub)}
 /* 矢印は自前で描いて、文字と同じだけ内側に置く */
 select{appearance:none;padding-inline-end:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fb6c6' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
@@ -173,7 +182,7 @@ td.zero{color:#6d8598}td.rk{width:44px;text-align:start}
 tbody tr{position:relative;cursor:pointer}tbody tr:hover{background:var(--up2)}
 td .cover::after{content:none}
 td .cover:focus-visible{outline:2px solid var(--fg)}
-.more{width:100%;min-height:52px;margin-top:12px;border:1px solid var(--edge);border-radius:6px;background:none;font-weight:700;cursor:pointer}
+.more{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:6px;background:none;font-weight:700;cursor:pointer}
 .more:hover{background:var(--up2)}
 
 /* 王国 */
@@ -185,9 +194,9 @@ td .cover:focus-visible{outline:2px solid var(--fg)}
 .ledger+.note{margin-top:8px}
 
 /* 1人の詳しい記録 */
-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--up);color:var(--fg);overflow-y:auto}
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:0;border-radius:10px;background:var(--up);color:var(--fg);overflow-y:auto}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-a,button,.panel,tr,.bars li{transition:background-color .16s ease-out}
+a,button,.panel,.pod,tr,.bars li,input,select{transition:background-color .16s ease-out,box-shadow .16s ease-out}
 [data-motion="full"] :is(button,.btn,.kpi):active{scale:.98}
   dialog,dialog::backdrop{opacity:0;transition:opacity .22s ease-out,transform .28s cubic-bezier(.2,.8,.2,1),overlay .28s allow-discrete,display .28s allow-discrete}
   [data-motion="full"] dialog{transform:translateY(24px)}
@@ -269,5 +278,5 @@ footer li{margin:0 0 6px;margin-inline-start:1.2em;list-style:disc}footer p{marg
   table{table-layout:auto}thead{display:none}
   td:not(.keep){display:none}td.l{max-width:0;width:100%}td{height:52px;padding:0 6px}
   [data-motion="full"] dialog:not([open]){transform:translateY(100%)}@starting-style{[data-motion="full"] dialog[open]{transform:translateY(100%)}}
-  dialog{width:100vw;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92dvh}
+  dialog{width:100vw;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92dvh}
 }
